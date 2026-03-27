@@ -3,19 +3,36 @@ let firstNumber = '';
 let secondNumber = '';
 let operator = '';
 
+const operatorSymbols = {
+    '+': '+',
+    '-': '-',
+    '*': '×',
+    '/': '÷'
+};
+
+function updateDisplay() {
+    if (operator === '') {
+        display.value = firstNumber || '0';
+    } else if (secondNumber === '') {
+        display.value = firstNumber + ' ' + operatorSymbols[operator];
+    } else {
+        display.value = firstNumber + ' ' + operatorSymbols[operator] + ' ' + secondNumber;
+    }
+}
+
 function appendNumber(num) {
     if (operator === '') {
         firstNumber += num;
-        display.value = firstNumber;
     } else {
         secondNumber += num;
-        display.value = secondNumber;
     }
+    updateDisplay();
 }
 
 function appendOperator(op) {
     if (firstNumber === '') return;
     operator = op;
+    updateDisplay();
 }
 
 function calculate() {
@@ -30,25 +47,24 @@ function calculate() {
     else if (operator === '*') result = num1 * num2;
     else if (operator === '/') result = num1 / num2;
 
-    display.value = result;
     firstNumber = result;
     secondNumber = '';
     operator = '';
+    updateDisplay();
 }
 
 function clearDisplay() {
     firstNumber = '';
     secondNumber = '';
     operator = '';
-    display.value = '0';
+    updateDisplay();
 }
 
 function deleteLast() {
     if (operator === '') {
         firstNumber = firstNumber.slice(0, -1);
-        display.value = firstNumber || '0';
     } else {
         secondNumber = secondNumber.slice(0, -1);
-        display.value = secondNumber || '0';
     }
+    updateDisplay();
 }
